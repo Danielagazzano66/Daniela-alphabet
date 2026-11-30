@@ -656,5 +656,78 @@ showUserGuide();
 
 </script>
 
+<script>
+(function () {
+
+  const buttonTranslations = {
+    it: ["Istruzioni", "Stampa / PDF", "Scegli la lingua"],
+    en: ["Instructions", "Print / PDF", "Choose your language"],
+    fr: ["Instructions", "Imprimer / PDF", "Choisissez votre langue"],
+    es: ["Instrucciones", "Imprimir / PDF", "Seleccione su idioma"],
+    de: ["Anleitung", "Drucken / PDF", "Sprache auswählen"],
+    pt: ["Instruções", "Imprimir / PDF", "Escolha o idioma"],
+    ar: ["التعليمات", "طباعة / PDF", "اختر اللغة"],
+    zh: ["使用说明", "打印 / PDF", "选择语言"],
+    ja: ["使い方", "印刷 / PDF", "言語を選択"],
+    ko: ["사용 방법", "인쇄 / PDF", "언어 선택"],
+    hi: ["निर्देश", "प्रिंट / PDF", "भाषा चुनें"]
+  };
+
+  const controls = document.querySelector(".controls");
+  const language = document.getElementById("language");
+  const printButton = controls.querySelector("button");
+  const languageLabel = document.querySelector('label[for="language"]');
+
+  const instructionButton = document.createElement("button");
+
+  instructionButton.id = "instructions-button";
+  instructionButton.type = "button";
+  instructionButton.style.background = "#12688b";
+  instructionButton.style.color = "#ffffff";
+  instructionButton.style.fontWeight = "bold";
+  instructionButton.setAttribute("aria-controls", "user-guide");
+
+  instructionButton.addEventListener("click", function () {
+
+    const guide = document.getElementById("user-guide");
+
+    if (guide) {
+      guide.setAttribute("tabindex", "-1");
+      guide.focus({preventScroll: true});
+      guide.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "auto" : "smooth",
+        block: "start"
+      });
+    }
+
+  });
+
+  controls.appendChild(instructionButton);
+
+  function updateButtons() {
+
+    const lang = language.value;
+    const translation =
+      buttonTranslations[lang] || buttonTranslations.en;
+
+    instructionButton.textContent = "📖 " + translation[0];
+    printButton.textContent = "🖨 " + translation[1];
+
+    if (languageLabel) {
+      languageLabel.textContent = translation[2];
+    }
+
+    document.documentElement.lang = lang;
+
+  }
+
+  language.addEventListener("change", updateButtons);
+
+  updateButtons();
+
+})();
+</script>
+
 </body>
 </html>
