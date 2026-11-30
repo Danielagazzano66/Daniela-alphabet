@@ -1,4 +1,5 @@
-daniela-alphabet.webp.
+![Daniela Alphabet](daniela-alphabet.webp)
+
 # 🌍 DANIELA ALPHABET – Global Human Communication System (AAC)
 
 ## 🇬🇧 English Version
