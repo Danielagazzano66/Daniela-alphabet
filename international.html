@@ -419,5 +419,242 @@ function showAlphabet() {
 showAlphabet();
 </script>
 
+<script>
+
+const userGuides = {
+
+it: {
+title: "Come funziona",
+steps: [
+"Scegli la lingua della persona che comunica.",
+"Concordate un segnale volontario affidabile, come un battito di ciglia o un movimento oculare.",
+"L'interlocutore indica o pronuncia i numeri dei cinque riquadri, uno alla volta.",
+"Con il primo segnale, la persona seleziona il riquadro desiderato.",
+"L'interlocutore indica o pronuncia i caratteri del riquadro, uno alla volta.",
+"Con il secondo segnale, la persona conferma il carattere desiderato.",
+"Registrate il carattere e ripetete il procedimento per comporre il messaggio.",
+"Rileggete il messaggio e chiedete conferma alla persona."
+],
+example: "Esempio: per comunicare il numero 7, selezionare prima il riquadro 5 e successivamente la cifra 7.",
+note: "Rispettare i tempi della persona. Concordare segnali per SÌ, NO, spazio, errore, pausa e fine messaggio. Non interpretare automaticamente i movimenti involontari come conferme."
+},
+
+en: {
+title: "How it works",
+steps: [
+"Choose the language of the person communicating.",
+"Agree on a reliable voluntary signal, such as an eye blink or eye movement.",
+"The communication partner points to or says the numbers of the five groups, one at a time.",
+"The person selects the desired group using the first signal.",
+"The communication partner points to or says the symbols in that group, one at a time.",
+"The person confirms the desired symbol using the second signal.",
+"Record the symbol and repeat the process to build the message.",
+"Read the message back and ask the person to confirm it."
+],
+example: "Example: to communicate the number 7, first select group 5 and then digit 7.",
+note: "Respect the person's pace. Agree on signals for YES, NO, SPACE, ERROR, PAUSE and END OF MESSAGE. Do not automatically interpret involuntary movements as confirmation."
+},
+
+fr: {
+title: "Comment ça marche",
+steps: [
+"Choisissez la langue de la personne qui communique.",
+"Convenez d'un signal volontaire fiable, comme un clignement des yeux ou un mouvement oculaire.",
+"L'interlocuteur indique ou prononce les numéros des cinq groupes, un par un.",
+"La personne sélectionne le groupe souhaité avec le premier signal.",
+"L'interlocuteur indique ou prononce les caractères du groupe, un par un.",
+"La personne confirme le caractère souhaité avec le deuxième signal.",
+"Notez le caractère et répétez le processus pour construire le message.",
+"Relisez le message et demandez à la personne de le confirmer."
+],
+example: "Exemple : pour communiquer le chiffre 7, sélectionnez d'abord le groupe 5, puis le chiffre 7.",
+note: "Respectez le rythme de la personne. Convenez de signaux pour OUI, NON, ESPACE, ERREUR, PAUSE et FIN DU MESSAGE. Ne considérez pas automatiquement les mouvements involontaires comme une confirmation."
+},
+
+es: {
+title: "Cómo funciona",
+steps: [
+"Seleccione el idioma de la persona que se comunica.",
+"Acuerden una señal voluntaria fiable, como un parpadeo o un movimiento ocular.",
+"El interlocutor señala o pronuncia los números de los cinco grupos, uno por uno.",
+"La persona selecciona el grupo deseado con la primera señal.",
+"El interlocutor señala o pronuncia los caracteres del grupo, uno por uno.",
+"La persona confirma el carácter deseado con la segunda señal.",
+"Anoten el carácter y repitan el proceso para construir el mensaje.",
+"Lean el mensaje y pidan a la persona que lo confirme."
+],
+example: "Ejemplo: para comunicar el número 7, seleccione primero el grupo 5 y después el dígito 7.",
+note: "Respete el ritmo de la persona. Acuerden señales para SÍ, NO, ESPACIO, ERROR, PAUSA y FIN DEL MENSAJE. No interprete automáticamente los movimientos involuntarios como confirmación."
+},
+
+de: {
+title: "So funktioniert es",
+steps: [
+"Wählen Sie die Sprache der kommunizierenden Person.",
+"Vereinbaren Sie ein zuverlässiges willkürliches Signal, zum Beispiel ein Blinzeln oder eine Augenbewegung.",
+"Die Kommunikationspartnerin oder der Kommunikationspartner zeigt oder nennt nacheinander die Nummern der fünf Gruppen.",
+"Mit dem ersten Signal wählt die Person die gewünschte Gruppe.",
+"Die Zeichen der gewählten Gruppe werden einzeln gezeigt oder genannt.",
+"Mit dem zweiten Signal bestätigt die Person das gewünschte Zeichen.",
+"Notieren Sie das Zeichen und wiederholen Sie den Vorgang, um eine Nachricht zu bilden.",
+"Lesen Sie die Nachricht vor und bitten Sie die Person um Bestätigung."
+],
+example: "Beispiel: Für die Zahl 7 wählen Sie zuerst Gruppe 5 und anschließend die Ziffer 7.",
+note: "Respektieren Sie das Tempo der Person. Vereinbaren Sie Signale für JA, NEIN, LEERZEICHEN, FEHLER, PAUSE und NACHRICHTENENDE. Unwillkürliche Bewegungen dürfen nicht automatisch als Bestätigung verstanden werden."
+},
+
+pt: {
+title: "Como funciona",
+steps: [
+"Escolha o idioma da pessoa que comunica.",
+"Combinem um sinal voluntário fiável, como piscar os olhos ou realizar um movimento ocular.",
+"O interlocutor aponta ou pronuncia os números dos cinco grupos, um de cada vez.",
+"A pessoa seleciona o grupo desejado com o primeiro sinal.",
+"O interlocutor aponta ou pronuncia os caracteres do grupo, um de cada vez.",
+"A pessoa confirma o carácter desejado com o segundo sinal.",
+"Registem o carácter e repitam o processo para construir a mensagem.",
+"Leiam a mensagem e peçam à pessoa que a confirme."
+],
+example: "Exemplo: para comunicar o número 7, selecione primeiro o grupo 5 e depois o algarismo 7.",
+note: "Respeite o ritmo da pessoa. Combinem sinais para SIM, NÃO, ESPAÇO, ERRO, PAUSA e FIM DA MENSAGEM. Não interprete automaticamente movimentos involuntários como confirmação."
+},
+
+ar: {
+title: "كيفية الاستخدام",
+steps: [
+"اختر لغة الشخص الذي يتواصل.",
+"اتفقا على إشارة إرادية موثوقة، مثل رمش العين أو حركة العين.",
+"يشير شريك التواصل إلى أرقام المجموعات الخمس أو ينطقها، واحدًا تلو الآخر.",
+"يختار الشخص المجموعة المطلوبة بالإشارة الأولى.",
+"يشير شريك التواصل إلى رموز المجموعة أو ينطقها، واحدًا تلو الآخر.",
+"يؤكد الشخص الرمز المطلوب بالإشارة الثانية.",
+"سجّل الرمز وكرّر العملية لتكوين الرسالة.",
+"اقرأ الرسالة للشخص واطلب منه تأكيدها."
+],
+example: "مثال: للتعبير عن الرقم 7، اختر أولاً المجموعة 5 ثم الرقم 7.",
+note: "احترم وتيرة الشخص. اتفقا على إشارات لنعم، ولا، والمسافة، والخطأ، والاستراحة، ونهاية الرسالة. لا تعتبر الحركات اللاإرادية تأكيدًا تلقائيًا."
+},
+
+zh: {
+title: "使用说明",
+steps: [
+"选择沟通者使用的语言。",
+"约定可靠的自主信号，例如眨眼或眼球运动。",
+"沟通伙伴依次指向或读出五个分组的编号。",
+"沟通者通过第一次信号选择所需的分组。",
+"沟通伙伴依次指向或读出该组中的字符。",
+"沟通者通过第二次信号确认所需的字符。",
+"记录字符并重复上述过程，组成完整的信息。",
+"读出完整信息，并请沟通者确认。"
+],
+example: "例如：要表达数字7，先选择第5组，再选择数字7。",
+note: "尊重沟通者的节奏。事先约定表示是、否、空格、错误、暂停和信息结束的信号。不要自动将不自主动作视为确认。"
+},
+
+ja: {
+title: "使い方",
+steps: [
+"コミュニケーションを行う本人の言語を選びます。",
+"まばたきや眼球運動など、確実に行える随意的な合図を決めます。",
+"介助者は5つのグループの番号を順番に指すか読み上げます。",
+"本人は最初の合図で希望するグループを選びます。",
+"介助者は選ばれたグループの文字や記号を一つずつ指すか読み上げます。",
+"本人は2回目の合図で希望する文字や記号を確定します。",
+"選択された文字や記号を記録し、繰り返してメッセージを作ります。",
+"メッセージを読み返し、本人に確認します。"
+],
+example: "例：数字の7を伝えるには、まずグループ5を選び、次に数字の7を選びます。",
+note: "本人のペースを尊重してください。はい、いいえ、空白、誤り、休憩、メッセージ終了の合図を決めてください。不随意運動を自動的に確認の合図と判断しないでください。"
+},
+
+ko: {
+title: "사용 방법",
+steps: [
+"의사소통하는 사람이 사용하는 언어를 선택합니다.",
+"눈 깜빡임이나 안구 움직임 등 신뢰할 수 있는 자발적 신호를 정합니다.",
+"의사소통 상대방은 다섯 그룹의 번호를 하나씩 가리키거나 읽습니다.",
+"사용자는 첫 번째 신호로 원하는 그룹을 선택합니다.",
+"상대방은 선택된 그룹의 글자나 기호를 하나씩 가리키거나 읽습니다.",
+"사용자는 두 번째 신호로 원하는 글자나 기호를 확인합니다.",
+"선택한 글자나 기호를 기록하고 과정을 반복하여 메시지를 작성합니다.",
+"완성된 메시지를 읽어 주고 사용자에게 확인을 요청합니다."
+],
+example: "예: 숫자 7을 전달하려면 먼저 5번 그룹을 선택한 후 숫자 7을 선택합니다.",
+note: "사용자의 속도를 존중하세요. 예, 아니요, 띄어쓰기, 오류, 휴식, 메시지 종료에 대한 신호를 정하세요. 불수의적 움직임을 자동으로 확인 신호로 해석하지 마세요."
+},
+
+hi: {
+title: "उपयोग करने का तरीका",
+steps: [
+"संवाद करने वाले व्यक्ति की भाषा चुनें।",
+"पलक झपकाने या आँखों की गति जैसे विश्वसनीय स्वैच्छिक संकेत पर सहमति बनाएँ।",
+"संवाद सहयोगी पाँचों समूहों के नंबर एक-एक करके दिखाए या बोले।",
+"व्यक्ति पहले संकेत से इच्छित समूह चुने।",
+"संवाद सहयोगी चुने हुए समूह के अक्षर या चिह्न एक-एक करके दिखाए या बोले।",
+"व्यक्ति दूसरे संकेत से इच्छित अक्षर या चिह्न की पुष्टि करे।",
+"चुने हुए अक्षर या चिह्न को लिखें और संदेश बनाने के लिए प्रक्रिया दोहराएँ।",
+"पूरा संदेश पढ़कर सुनाएँ और व्यक्ति से पुष्टि करवाएँ।"
+],
+example: "उदाहरण: संख्या 7 बताने के लिए पहले समूह 5 चुनें और फिर अंक 7 चुनें।",
+note: "व्यक्ति की गति का सम्मान करें। हाँ, नहीं, रिक्त स्थान, त्रुटि, विराम और संदेश समाप्ति के संकेत तय करें। अनैच्छिक गतिविधियों को अपने आप पुष्टि न मानें।"
+}
+
+};
+
+const guideSection = document.createElement("section");
+
+guideSection.id = "user-guide";
+
+guideSection.style.cssText =
+"margin:30px 0;padding:24px;" +
+"background:#f7f9fc;" +
+"border:2px solid #12688b;" +
+"border-radius:8px;" +
+"line-height:1.8;";
+
+const guideFooter = document.querySelector("main footer");
+
+if (guideFooter) {
+  guideFooter.before(guideSection);
+} else {
+  document.querySelector("main").appendChild(guideSection);
+}
+
+function showUserGuide() {
+
+  const lang = document.getElementById("language").value;
+  const guide = userGuides[lang] || userGuides.en;
+
+  guideSection.lang = lang;
+  guideSection.dir = lang === "ar" ? "rtl" : "ltr";
+
+  guideSection.innerHTML =
+    '<h2 style="color:#12688b;">' +
+    guide.title + '</h2>' +
+
+    '<ol>' +
+    guide.steps.map(step =>
+      '<li style="margin-bottom:10px;">' +
+      step + '</li>'
+    ).join("") +
+    '</ol>' +
+
+    '<p style="font-weight:bold;' +
+    'border-top:1px solid #bbb;' +
+    'padding-top:15px;">' +
+    guide.example + '</p>' +
+
+    '<p style="font-size:15px;">' +
+    guide.note + '</p>';
+
+}
+
+document.getElementById("language")
+.addEventListener("change", showUserGuide);
+
+showUserGuide();
+
+</script>
+
 </body>
 </html>
