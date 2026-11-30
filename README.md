@@ -1,5 +1,5 @@
-![Daniela Alphabet](daniela-alphabet.jpg)
-# 🌍 DANIELA ALPHABET – Human Communication System (AAC)
+Alfabeto%20di%20Daniela%2C%20edizione%20italiana.webp
+# 🌍 DANIELA ALPHABET – Global Human Communication System (AAC)
 
 ## 🇬🇧 English Version
 
@@ -24,7 +24,7 @@ The system is based on:
 1. Dividing the alphabet into groups (quadrants)
 2. Each group is identified by a number
 3. The user selects:
-   - first the group (e.g. 1–4)
+   - first the group (e.g. 1–4 or 1-5 for the method plus)
    - then the letter inside the group
 4. The selection is made through:
    - eye blinks
@@ -141,7 +141,7 @@ Il sistema si basa su:
 1. Suddivisione dell’alfabeto in gruppi (quadranti)
 2. Ogni gruppo è associato a un numero
 3. Il comunicatore indica:
-   - prima il gruppo (es. 1–4)
+   - prima il gruppo (es. 1–4 o 1-5 per il metodo plus)
    - poi la lettera all’interno del gruppo
 4. Il segnale viene dato tramite:
    - battito di ciglia
