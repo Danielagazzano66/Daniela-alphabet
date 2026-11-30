@@ -1,0 +1,423 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daniela Alphabet Plus – International Editions</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f6f8;
+  color: #17212b;
+  margin: 0;
+  padding: 20px;
+}
+
+main {
+  max-width: 900px;
+  margin: auto;
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+}
+
+h1 {
+  text-align: center;
+  font-size: clamp(24px, 5vw, 42px);
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #167da5;
+}
+
+.controls {
+  text-align: center;
+  margin: 24px 0;
+}
+
+select, button {
+  font-size: 17px;
+  padding: 12px;
+  margin: 5px;
+  border-radius: 6px;
+  border: 1px solid #999;
+}
+
+button {
+  background: #12688b;
+  color: white;
+  cursor: pointer;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.quadrant {
+  border: 3px solid #222;
+  padding: 14px 8px;
+  min-height: 165px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.number {
+  color: #12688b;
+  font-size: 30px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.symbols {
+  font-size: clamp(18px, 4vw, 34px);
+  font-weight: bold;
+  line-height: 1.65;
+}
+
+.numeric {
+  grid-column: 1 / -1;
+  border-color: #12688b;
+  min-height: 140px;
+}
+
+h2, footer, .note {
+  text-align: center;
+}
+
+.note {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+footer {
+  margin-top: 24px;
+  border-top: 1px solid #ccc;
+  padding-top: 16px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+a {
+  color: #12688b;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  body, main {
+    background: white;
+    padding: 0;
+    margin: 0;
+  }
+
+  .controls, .navigation {
+    display: none;
+  }
+
+  .quadrant {
+    break-inside: avoid;
+    min-height: 155px;
+  }
+
+  .symbols {
+    font-size: 27px;
+  }
+
+  h1 {
+    font-size: 30px;
+  }
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<p class="navigation">
+  <a href="index.html">← Daniela Alphabet Home</a>
+</p>
+
+<h1>DANIELA ALPHABET PLUS</h1>
+
+<p class="subtitle">
+  One method. Many languages.
+  <br>
+  One universal right to communicate.
+</p>
+
+<div class="controls">
+  <label for="language">Choose your language:</label>
+  <br>
+  <select id="language" onchange="showAlphabet()">
+    <option value="it">Italiano</option>
+    <option value="en">English</option>
+    <option value="fr">Français</option>
+    <option value="es">Español</option>
+    <option value="de">Deutsch</option>
+    <option value="pt">Português</option>
+    <option value="ar">العربية</option>
+    <option value="zh">中文 – Pinyin</option>
+    <option value="ja">日本語</option>
+    <option value="ko">한국어</option>
+    <option value="hi">हिन्दी</option>
+  </select>
+
+  <button onclick="window.print()">
+    Print / Save PDF
+  </button>
+</div>
+
+<h2 id="languageTitle"></h2>
+
+<div id="alphabet" class="grid"></div>
+
+<p id="languageNote" class="note"></p>
+
+<p class="note">
+  Select the group first, then the symbol,
+  using an agreed voluntary signal.
+  <br>
+  International Plus prototypes – 2026.
+  Linguistic and functional validation pending.
+</p>
+
+<footer>
+  <strong>
+    Communication method inspired by the
+    experience of Daniela Gazzano
+  </strong>
+
+  <br>
+
+  Original communication method – 2006
+  <br>
+  International Plus Edition – 2026
+
+  <br><br>
+
+  Daniela Humanity License (DHL) v1.0
+  <br>
+  Free for humanity – Non-commercial use
+
+  <br>
+
+  <a href="https://github.com/Danielagazzano66/Daniela-alphabet/blob/main/LICENSE.md">
+    Read the complete Humanity License
+  </a>
+
+  <br>
+
+  <a href="https://danielaalphabet.org">
+    www.danielaalphabet.org
+  </a>
+</footer>
+
+</main>
+
+<script>
+const alphabets = {
+
+it: {
+  title: "ITALIANO",
+  numbers: "NUMERI",
+  groups: [
+    ["A E", "I", "O U"],
+    ["B C", "D", "F G"],
+    ["H L", "M", "N P"],
+    ["Q R", "S T", "V Z"]
+  ],
+  note: "Alfabeto italiano originale di 21 lettere con estensione numerica."
+},
+
+en: {
+  title: "ENGLISH",
+  numbers: "NUMBERS",
+  groups: [
+    ["A E", "I", "O U"],
+    ["B C D", "F G", "H J"],
+    ["K L M", "N P", "Q R"],
+    ["S T V", "W X", "Y Z"]
+  ],
+  note: "26-letter English alphabet."
+},
+
+fr: {
+  title: "FRANÇAIS",
+  numbers: "CHIFFRES",
+  groups: [
+    ["A E I", "O U Y"],
+    ["B C D", "F G", "H J"],
+    ["K L M", "N P", "Q R"],
+    ["S T V", "W X Z"]
+  ],
+  note: "Alphabet de base. Accents, cédille et ligatures à compléter."
+},
+
+es: {
+  title: "ESPAÑOL",
+  numbers: "NÚMEROS",
+  groups: [
+    ["A E", "I", "O U"],
+    ["B C D", "F G", "H J"],
+    ["K L M", "N Ñ P", "Q R"],
+    ["S T V", "W X", "Y Z"]
+  ],
+  note: "Alfabeto de 27 letras. Tildes y diéresis requieren selección adicional."
+},
+
+de: {
+  title: "DEUTSCH",
+  numbers: "ZAHLEN",
+  groups: [
+    ["A Ä E", "I O Ö", "U Ü"],
+    ["B C D", "F G", "H J"],
+    ["K L M", "N P", "Q R"],
+    ["S T V", "W X", "Y Z ß"]
+  ],
+  note: "Deutsches Alphabet mit Umlauten und Eszett."
+},
+
+pt: {
+  title: "PORTUGUÊS",
+  numbers: "NÚMEROS",
+  groups: [
+    ["A E", "I", "O U"],
+    ["B C Ç", "D F G", "H J"],
+    ["K L M", "N P", "Q R"],
+    ["S T V", "W X", "Y Z"]
+  ],
+  note: "Alfabeto de base com cedilha. Acentos requerem seleção adicional."
+},
+
+ar: {
+  title: "العربية",
+  numbers: "الأرقام",
+  rtl: true,
+  groups: [
+    ["ا ب ت", "ث ج", "ح خ"],
+    ["د ذ ر", "ز س", "ش ص"],
+    ["ض ط ظ", "ع غ", "ف ق"],
+    ["ك ل م", "ن ه", "و ي"]
+  ],
+  note: "الحروف الأساسية. تحتاج الهمزة والتشكيل إلى اختيارات إضافية."
+},
+
+zh: {
+  title: "中文 — 拼音",
+  numbers: "数字",
+  groups: [
+    ["a e i", "o u ü"],
+    ["b c d", "f g", "h j"],
+    ["k l m", "n p", "q r"],
+    ["s t w", "x y z"]
+  ],
+  note: "拼音原型。声调和汉字选择需要额外确认。"
+},
+
+ja: {
+  title: "日本語 — ひらがな",
+  numbers: "数字",
+  groups: [
+    ["あ い う え お", "か き く け こ"],
+    ["さ し す せ そ", "た ち つ て と"],
+    ["な に ぬ ね の", "は ひ ふ へ ほ", "ま み む め も"],
+    ["や ゆ よ", "ら り る れ ろ", "わ を ん"]
+  ],
+  note: "基本のひらがな46文字。濁点、小文字、カタカナ、漢字には追加の選択が必要です。"
+},
+
+ko: {
+  title: "한국어 — 한글",
+  numbers: "숫자",
+  groups: [
+    ["ㅏ ㅑ ㅓ ㅕ", "ㅗ ㅛ ㅜ ㅠ", "ㅡ ㅣ"],
+    ["ㅐ ㅒ ㅔ ㅖ", "ㅘ ㅙ ㅚ ㅝ", "ㅞ ㅟ ㅢ"],
+    ["ㄱ ㄲ ㄴ ㄷ", "ㄸ ㄹ ㅁ", "ㅂ ㅃ ㅅ"],
+    ["ㅆ ㅇ ㅈ", "ㅉ ㅊ ㅋ", "ㅌ ㅍ ㅎ"]
+  ],
+  note: "한글 자모 40개. 자모를 조합하여 음절을 구성합니다."
+},
+
+hi: {
+  title: "हिन्दी — देवनागरी",
+  numbers: "अंक",
+  groups: [
+    ["अ आ इ ई", "उ ऊ ऋ", "ए ऐ ओ औ"],
+    ["क ख ग घ ङ", "च छ ज झ ञ"],
+    ["ट ठ ड ढ ण", "त थ द ध न"],
+    ["प फ ब भ म", "य र ल व", "श ष स ह"]
+  ],
+  note: "मूल स्वर और व्यंजन। मात्राओं और अन्य चिह्नों के लिए अतिरिक्त चयन आवश्यक है।"
+}
+
+};
+
+function showAlphabet() {
+
+  const lang = document.getElementById("language").value;
+  const data = alphabets[lang];
+
+  document.getElementById("languageTitle").textContent =
+    data.title + " — PLUS";
+
+  document.getElementById("languageNote").textContent =
+    data.note;
+
+  const board = document.getElementById("alphabet");
+
+  board.innerHTML = "";
+  board.lang = lang;
+  board.dir = data.rtl ? "rtl" : "ltr";
+
+  data.groups.forEach((group, i) => {
+
+    const box = document.createElement("section");
+
+    box.className = "quadrant";
+
+    box.innerHTML =
+      '<div class="number">' + (i + 1) + '</div>' +
+      '<div class="symbols">' +
+      group.join("<br>") +
+      '</div>';
+
+    board.appendChild(box);
+
+  });
+
+  const numbers = document.createElement("section");
+
+  numbers.className = "quadrant numeric";
+  numbers.dir = "ltr";
+
+  numbers.innerHTML =
+    '<div class="number">5 — ' + data.numbers + '</div>' +
+    '<div class="symbols">' +
+    '1　2　3　4　5<br>' +
+    '6　7　8　9　0' +
+    '</div>';
+
+  board.appendChild(numbers);
+
+}
+
+showAlphabet();
+</script>
+
+</body>
+</html>
