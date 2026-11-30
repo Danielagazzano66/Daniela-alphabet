@@ -1,4 +1,4 @@
-Alfabeto%20di%20Daniela%2C%20edizione%20italiana.webp
+daniela-alphabet.webp.
 # 🌍 DANIELA ALPHABET – Global Human Communication System (AAC)
 
 ## 🇬🇧 English Version
