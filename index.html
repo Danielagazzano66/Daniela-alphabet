@@ -283,5 +283,29 @@
 
   </div>
 
+<script>
+(function () {
+  const title = document.querySelector("h2");
+
+  const video = document.createElement("div");
+  video.style.cssText =
+    "text-align:center;margin:20px 0;";
+
+  video.innerHTML = `
+    <a href="https://www.youtube.com/watch?v=1O0ihlBOUtM"
+       target="_blank"
+       rel="noopener noreferrer"
+       style="display:inline-block;background:#CC0000;
+       color:white;padding:14px 22px;
+       border-radius:12px;text-decoration:none;
+       font-weight:bold;font-size:18px;">
+       ▶ Watch Daniela Alphabet in action
+    </a>
+  `;
+
+  if (title) title.after(video);
+})();
+</script>
+
 </body>
 </html>
